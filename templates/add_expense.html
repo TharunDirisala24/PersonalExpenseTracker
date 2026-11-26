@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Expense Tracker</title>
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>Add New Expense</h1>
+
+<form method="POST">
+
+    <input type="text" name="title"
+           placeholder="Expense Name" required><br><br>
+
+    <input type="number" name="amount"
+           placeholder="Amount" step="0.01" min="0.01" required><br><br>
+
+    <select name="category" required>
+        <option value="">Select Category</option>
+        <option>Food</option>
+        <option>Travel</option>
+        <option>Shopping</option>
+        <option>Education</option>
+        <option>Other</option>
+    </select><br><br>
+
+    <input type="date" name="date" required><br><br>
+
+    <textarea name="description"
+              placeholder="Description"></textarea><br><br>
+
+    <button type="submit">Save Expense</button>
+
+</form>
+
+<a href="/">Back to Home</a>
+
+</body>
+</html>

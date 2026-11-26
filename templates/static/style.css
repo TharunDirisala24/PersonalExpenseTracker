@@ -1,0 +1,280 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f4f6fb;
+    color: #20243a;
+}
+
+/* Sidebar */
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 250px;
+    height: 100vh;
+    padding: 35px 22px;
+    background: linear-gradient(180deg, #171b35, #252b50);
+    color: white;
+}
+
+.sidebar h2 {
+    font-size: 25px;
+    font-weight: 800;
+    margin-bottom: 55px;
+}
+
+.sidebar h2 span {
+    color: #a5a3ff;
+}
+
+.menu-title {
+    color: #9299b8;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.sidebar a {
+    display: block;
+    color: #c5c9dd;
+    text-decoration: none;
+    padding: 15px 17px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    transition: 0.3s;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    color: white;
+    background: linear-gradient(100deg, #625cf5, #817cf8);
+    box-shadow: 0 8px 20px #11152d;
+}
+
+/* Main dashboard */
+.main {
+    margin-left: 250px;
+    padding: 38px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.topbar h1 {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.topbar p {
+    color: #9298ac;
+    margin-top: 9px;
+    font-size: 14px;
+}
+
+.add-btn {
+    background: linear-gradient(100deg, #625cf5, #817cf8);
+    color: white;
+    padding: 14px 22px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 600;
+    box-shadow: 0 7px 18px #d4d1ff;
+    transition: 0.3s;
+}
+
+.add-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px #c1bdff;
+}
+
+/* Summary cards */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-bottom: 28px;
+}
+
+.card {
+    position: relative;
+    overflow: hidden;
+    padding: 27px;
+    border-radius: 20px;
+    color: white;
+    min-height: 165px;
+    box-shadow: 0 10px 25px #dfe2ee;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card p {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.card h2 {
+    font-size: 32px;
+    margin: 18px 0 12px;
+    font-weight: 800;
+}
+
+.card small {
+    opacity: 0.85;
+}
+
+.blue {
+    background: linear-gradient(135deg, #4776e6, #6b5ce7);
+}
+
+.purple {
+    background: linear-gradient(135deg, #a044ff, #6b5ce7);
+}
+
+.green {
+    background: linear-gradient(135deg, #11998e, #38b2ac);
+}
+
+/* Charts */
+.charts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin-bottom: 28px;
+}
+
+.chart-box,
+.table-box {
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 5px 25px rgba(35, 43, 80, 0.06);
+    border: 1px solid #edf0f7;
+    min-width: 0;
+}
+
+.chart-box h3,
+.table-box h3 {
+    font-size: 17px;
+    margin-bottom: 22px;
+    font-weight: 700;
+}
+
+.chart-box canvas {
+    width: 100% !important;
+    max-height: 270px;
+}
+
+/* Expense table */
+.table-box {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+th {
+    background: #f6f7fc;
+    color: #777f98;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+
+th, td {
+    padding: 17px 15px;
+    text-align: left;
+    border-bottom: 1px solid #edf0f5;
+}
+
+td {
+    font-size: 13px;
+    color: #4b526a;
+}
+
+tr:hover td {
+    background: #fafaff;
+}
+
+td a {
+    color: #625cf5;
+    text-decoration: none;
+    font-weight: 600;
+    margin-right: 12px;
+}
+
+td a.delete {
+    color: #ef5261;
+}
+
+.empty {
+    text-align: center;
+    padding: 30px;
+    color: #9298ac;
+}
+
+/* Responsive design */
+@media (max-width: 1000px) {
+    .sidebar {
+        width: 200px;
+    }
+
+    .main {
+        margin-left: 200px;
+        padding: 25px;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 20px;
+    }
+
+    .sidebar h2 {
+        margin-bottom: 20px;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 18px;
+    }
+
+    .cards,
+    .charts {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
